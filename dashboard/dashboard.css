@@ -2,3 +2,14 @@
 [hidden]{display:none!important}.gift-heading-actions{display:flex;align-items:center;gap:12px}.gift-modal{position:fixed;inset:0;z-index:60;background:#13243bb8;backdrop-filter:blur(7px);display:grid;place-items:center;padding:20px}.gift-modal-card{width:min(470px,100%);position:relative;background:#fffefa;padding:34px;border:1px solid #d4bd94;box-shadow:0 25px 80px #0e1e3440}.gift-modal-card .eyebrow{margin:0 0 10px}.gift-modal-card h2{font:500 37px var(--serif);margin:0}.gift-modal-card>p:not(.eyebrow){font-size:10px;color:#778391;line-height:1.6;margin:5px 0 24px}.gift-modal-card label{display:flex;flex-direction:column;gap:7px;margin-top:14px;font-size:9px;letter-spacing:.06em}.gift-modal-card label span{display:inline;color:#8b9299}.gift-modal-card input,.gift-modal-card select{height:42px;width:100%;border:1px solid #ded5c7;background:#fff;padding:0 11px;color:#263852;outline:none;font-size:11px}.gift-modal-card input:focus,.gift-modal-card select:focus{border-color:#bb9864}.modal-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gift-modal-card .gold-button{margin-top:22px}.gift-modal-card #giftStatus{min-height:18px;color:#a34c3e;font-size:10px;margin-top:7px}.modal-close{position:absolute;right:17px;top:11px;border:0;background:none;font-size:27px;color:#7a7b79}.gift-heading-actions{display:flex;align-items:center;gap:10px}
 @media(max-width:850px){.gift-heading-actions{align-items:flex-start;flex-direction:column;gap:8px}}
 @media(max-width:540px){.gift-modal-card{padding:28px 21px}.modal-fields{grid-template-columns:1fr}.gift-heading-actions{flex-direction:row;align-items:center;flex-wrap:wrap}.gift-heading-actions .tool-button{font-size:7px;padding:10px}}
+
+/* Keep linked brand and hero action inside the wedding palette. */
+a.side-brand,
+a.side-brand:visited,
+a.side-brand:hover,
+a.side-brand:active{color:#f9f6ef;text-decoration:none}
+.side-brand .brand-seal{color:#ecd9b4;grid-template-rows:repeat(3,1fr);line-height:.68}
+.side-brand strong{color:#f9f6ef}
+.side-brand small{color:#cdbb99}
+.hero-card .gold-button{display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap;line-height:1;text-decoration:none}
+.hero-card .gold-button:hover,.hero-card .gold-button:visited{text-decoration:none}
