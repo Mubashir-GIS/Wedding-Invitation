@@ -19,7 +19,11 @@ module.exports = async function handler(req, res) {
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('invalid body');
   } catch (_) { return res.status(400).json({ error: 'Invalid RSVP data.' }); }
 
-  const name = String(data.name || '').trim();
+  const firstName = String(data.firstName || '').trim().replace(/\s+/g, ' ');
+  const lastName = String(data.lastName || '').trim().replace(/\s+/g, ' ');
+  const email = String(data.email || '').trim().toLowerCase();
+  const hasSplitIdentity = Object.prototype.hasOwnProperty.call(data, 'firstName') || Object.prototype.hasOwnProperty.call(data, 'lastName') || Object.prototype.hasOwnProperty.call(data, 'email');
+  const name = hasSplitIdentity ? [firstName, lastName].filter(Boolean).join(' ') : String(data.name || '').trim().replace(/\s+/g, ' ');
   const attending = String(data.attending || '').trim().toLowerCase();
   const guestNames = Array.isArray(data.guestNames) ? data.guestNames.map(value => String(value || '').trim()) : null;
   const legacyPlusOne = String(data.plusOne || '').trim();
@@ -29,8 +33,11 @@ module.exports = async function handler(req, res) {
     ? guestNames.length <= 5 && guestNames.every(value => value.length >= 2 && value.length <= 120) &&
       (attending === 'no' ? guestNames.length === 0 : guestNames.length === guestCount - 1 && guestCount >= 1 && guestCount <= 6)
     : Boolean(legacyPlusOne && legacyPlusOne.length <= 120 && (attending === 'no' || legacyPlusOne.toLowerCase() === 'none' || legacyPlusOne.length >= 2));
-  if (name.length < 2 || name.length > 120 || !['yes', 'no'].includes(attending) || !validGuestNames || requests.length > 1000) {
-    return res.status(400).json({ error: 'Please check your name, attendance choice, invited guest names and message.' });
+  const validIdentity = hasSplitIdentity
+    ? firstName.length >= 1 && firstName.length <= 60 && lastName.length >= 1 && lastName.length <= 60 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254
+    : name.length >= 2 && name.length <= 120;
+  if (!validIdentity || name.length > 120 || !['yes', 'no'].includes(attending) || !validGuestNames || requests.length > 1000) {
+    return res.status(400).json({ error: 'Please check your first name, last name, email, attendance choice, invited guest names and message.' });
   }
 
   const suppliedId = String(data.requestId || '');
@@ -45,7 +52,7 @@ module.exports = async function handler(req, res) {
     const upstream = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ secret, requestId, name, attending, guests, guestNames: guestNames || (legacyPlusOne.toLowerCase() === 'none' ? [] : [legacyPlusOne]), plusOne, requests }),
+      body: JSON.stringify({ secret, requestId, name, firstName, lastName, email, attending, guests, guestNames: guestNames || (legacyPlusOne.toLowerCase() === 'none' ? [] : [legacyPlusOne]), plusOne, requests }),
       signal: AbortSignal.timeout(25000),
       redirect: 'follow'
     });
