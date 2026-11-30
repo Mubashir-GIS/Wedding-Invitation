@@ -475,11 +475,15 @@ body.site-reveal .hero-shade:after{animation-duration:20s}
  .paper-interior .inside-continue{margin-top:4px!important;padding:7px 11px!important;font-size:8px!important}
  .paper-interior .inside-flower{opacity:.06!important}
 }
+
+/* Keep the initials on the embossed artwork aligned with the clickable K & D seal. */
+.physical-seal-monogram{position:absolute;z-index:12;left:49.3%;top:52%;width:16.5%;height:9.5%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(ellipse at 38% 30%,#e0cc9b 0%,#d5bd84 53%,#c4a66d 100%);color:#a17d49;font:italic clamp(12px,2.6vw,19px)/1 Georgia,'Times New Roman',serif;letter-spacing:.02em;text-shadow:0 1px 0 #fff8,0 -1px 1px #947545;pointer-events:none}
+.physical-seal-monogram i{font-size:.72em}
 </style></head><body>
 <div id="preloader" class="preloader"><span class="pre-monogram">K <em>&</em> D</span><span class="pre-caption">A LOVE STORY</span></div>
 <div id="inviteOverlay" class="invitation-overlay" role="dialog" aria-modal="true" aria-label="Wedding invitation">
   <div id="inviteCard" class="invitation-card luxury-invite lake-como-invite">
-    <div class="envelope-cover" id="envelopeCover" aria-label="Ivory embossed wedding envelope">
+    <div class="envelope-cover" id="envelopeCover" aria-label="Ivory embossed wedding envelope">\n      <span class="physical-seal-monogram" aria-hidden="true">K <i>&amp;</i> D</span>
       <div class="envelope-texture" aria-hidden="true"></div>
       <div class="botanical-relief botanical-top" aria-hidden="true">❧　✿　❧</div>
       <div class="botanical-relief botanical-left" aria-hidden="true">❀<br>❧<br>❀<br>❧<br>❀</div>
