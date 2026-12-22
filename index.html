@@ -522,7 +522,12 @@ body.site-reveal .hero-shade:after{animation-duration:20s}
   }
 }
 #invitation .invitation-adults-note { color: #334a68; font: 15px/1.7 var(--sans, sans-serif); margin: 24px auto; max-width: 480px; padding: 0 10px; }
-#invitation .invitation-adults-note strong { font-size: 17px; }
+#invitation .invitation-adults-note strong,
+#dress .adults-only-note strong {
+  display: inline-block; font-family: var(--serif); font-size: clamp(24px, 4.8vw, 32px);
+  font-weight: 400; color: #253a56; letter-spacing: .025em; line-height: 1.25;
+  padding-bottom: 5px; margin-bottom: 6px; border-bottom: 1px solid #b59469;
+}
 #dress .dress-copy .display { overflow-wrap: anywhere; }
 #dress .dress-note { min-width: 0; }
 #dress .dress-note p { min-width: 0; overflow-wrap: break-word; }
